@@ -451,6 +451,71 @@ fieldset.duty>details,fieldset.duty>#easaOpts{margin-top:6px}
 #r36Set .wide{grid-column:auto}
 #r36Set .row{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .rc.col>*{flex:none}
+/* ===== v49 : bandeau plus fin, Duty condensé, roulettes ===== */
+@media (min-width:960px){
+  .results>.panel:first-child{padding:7px 16px;gap:6px 14px;border-radius:20px}
+  .results>.panel:first-child .stats{gap:8px}
+  .results>.panel:first-child .stat{width:90px;height:90px;padding:4px 8px}
+  .results>.panel:first-child .stat .k{font-size:8px;letter-spacing:.03em;white-space:nowrap}
+  .results>.panel:first-child .stat .big{font-size:18px}
+  .results>.panel:first-child .stat .sub{font-size:8.5px;line-height:1.1}
+  .stat.ring::before{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+  .results>.panel:first-child .hinfo{flex:1 1 300px;font-size:12px}
+  .results>.panel:first-child .hinfo .bub{padding:4px 10px;font-size:12px}
+  .results>.panel:first-child .hinfo .bub.next{padding:5px 12px;font-size:12.5px}
+  .results>.panel:first-child .hinfo .bub.next b{font-size:14px}
+}
+@media (max-width:959.98px){
+  .results>.panel:first-child{padding:5px 6px;border-radius:16px}
+  .results>.panel:first-child .stats{gap:5px}
+  .results>.panel:first-child .stat{padding:3px 6px}
+  .results>.panel:first-child .stat .k{font-size:9px}
+  .results>.panel:first-child .stat .big{font-size:clamp(.9rem,20cqw,1.25rem)}
+  .results>.panel:first-child .stat.ring{padding-bottom:9px}
+  .stat.ring::after{bottom:3px;height:2px;left:10px;right:10px}
+}
+/* Duty condensé */
+fieldset.duty{padding:4px 14px}
+.grid{gap:12px}
+.rail{grid-template-columns:92px minmax(0,1fr);gap:8px 12px;padding:8px 0}
+.rl{font-size:12px;padding-top:7px}
+.rl small{font-size:10.5px}
+.rc{gap:6px 10px}
+.rc>.field{flex:1 1 140px;gap:2px}
+fieldset.duty .field>label,fieldset.duty .field>.lbl{font-size:11.5px;color:var(--muted);font-weight:500}
+fieldset.duty input[type=number],fieldset.duty input[type=text],fieldset.duty select{min-height:34px;padding:5px 10px;border-radius:11px;font-size:14px}
+.pk-btn{min-height:34px;padding:5px 11px;border-radius:11px;font-size:14px}
+.stepper{height:34px;padding:2px}
+.stepper input{width:34px;font-size:15px;min-height:0}
+.stp{width:28px;height:28px}
+.stp svg{width:12px;height:12px}
+.seg span{padding:5px 11px;font-size:12.5px}
+.seg.sm span{padding:4px 10px}
+fieldset.duty .hint,#fdpHint{font-size:11.5px}
+.tzblock .row:not(#easaTz){gap:6px 8px}
+.tzblock .row.r4:not(#easaTz){grid-template-columns:1.6fr 1fr 1fr 1fr}
+.tzsum{margin:0 0 4px}
+.tzsum .chip{font-size:11px;padding:2px 8px}
+fieldset.duty details summary{font-size:12px}
+@media (max-width:700px){
+  .rail{grid-template-columns:1fr;gap:2px;padding:7px 0}
+  .rl{padding-top:0;display:flex;gap:6px;align-items:baseline}
+  .rl small{display:inline}
+  .rc>.field{flex:1 1 128px}
+  .tzblock .row.r4:not(#easaTz){grid-template-columns:1fr 1fr 1fr}
+  .tzblock .row.r4>.field:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .pk-pop:not(.compact){flex-wrap:wrap;gap:8px 10px;padding:12px}
+  .pk-pop:not(.compact) .pk-cal{flex:1 1 0;min-width:0}
+  .pk-pop:not(.compact) .pk-time{flex:none}
+  .pk-pop:not(.compact) .pk-wrap{width:48px}
+  .pk-pop:not(.compact) .pk-time{gap:2px}
+  .pk-pop:not(.compact) .pk-foot{flex:1 1 100%}
+  .pk-pop:not(.compact) .pk-day{font-size:11.5px}
+}
+/* roulettes : défilement géré par le script (amorti, bouclage), sans accroche native */
+.pk-wheel{scroll-snap-type:none !important;overscroll-behavior:contain;touch-action:none}
 </style>
 </head>
 <body>
@@ -660,7 +725,7 @@ fieldset.duty>details,fieldset.duty>#easaOpts{margin-top:6px}
     <section class="results" id="res" aria-live="polite"></section>
   </div>
 
-  <p class="foot"><strong>Version 48 · 30.11.2026.</strong> Outil personnel d'aide à la planification, non officiel : il n'est ni produit ni validé par Sparfell. OE : OM-A Sparfell, chapitre 7 (pages 7-1 à 7-19, annexe I incluse). 9H : OM-A Sparfell Malta, chapitre 7 (rév. 10 pour les tableaux). LX : OM-A Sparfell Luxembourg, chapitre 7 (rév. 2 du 12.08.2026). T7 : OM-A Sparfell Luftfahrt S.r.l., chapitre 7 (rév. 2 du 28.11.2025). Il ne remplace ni l'OM-A à jour, ni le système de planification de l'opérateur, ni l'avis du NPFO.</p>
+  <p class="foot"><strong>Version 49 · 02.12.2026.</strong> Outil personnel d'aide à la planification, non officiel : il n'est ni produit ni validé par Sparfell. OE : OM-A Sparfell, chapitre 7 (pages 7-1 à 7-19, annexe I incluse). 9H : OM-A Sparfell Malta, chapitre 7 (rév. 10 pour les tableaux). LX : OM-A Sparfell Luxembourg, chapitre 7 (rév. 2 du 12.08.2026). T7 : OM-A Sparfell Luftfahrt S.r.l., chapitre 7 (rév. 2 du 28.11.2025). Il ne remplace ni l'OM-A à jour, ni le système de planification de l'opérateur, ni l'avis du NPFO.</p>
   <p class="foot" style="margin-top:-18px">Créé par Romain Soubervie, avec l'aide de Claude, pour Sparfell.</p>
 </main>
 
@@ -1465,31 +1530,67 @@ function setup(host){
     inp.dispatchEvent(new Event('input',{bubbles:true}));
   }
   function wheel(title,count,cur,onSel,fmt){
+    var H=32,COPIES=5,MID=2;
     var col=document.createElement('div');col.className='pk-col';
     var h=document.createElement('div');h.className='pk-colh';h.textContent=title;col.appendChild(h);
     var wrap=document.createElement('div');wrap.className='pk-wrap';
     var w=document.createElement('div');w.className='pk-wheel';w.tabIndex=0;w.setAttribute('role','listbox');w.setAttribute('aria-label',title);
     var items=[];
-    for(var i=0;i<count;i++){(function(i){
-      var it=document.createElement('div');it.className='pk-item';it.setAttribute('role','option');it.textContent=fmt?fmt(i):P2(i);
-      it.addEventListener('click',function(){w.scrollTo({top:i*32,behavior:'smooth'});});
+    for(var k=0;k<count*COPIES;k++){(function(k){
+      var it=document.createElement('div');it.className='pk-item';it.setAttribute('role','option');it.textContent=fmt?fmt(k%count):P2(k%count);
+      it.addEventListener('click',function(){goto(k);});
       w.appendChild(it);items.push(it);
-    })(i);}
+    })(k);}
     var band=document.createElement('div');band.className='pk-band';
     wrap.appendChild(w);wrap.appendChild(band);col.appendChild(wrap);
-    var idx=cur,tm=null;
-    function mark(n){idx=n;items.forEach(function(it,k){var s=k===n;it.classList.toggle('sel',s);it.setAttribute('aria-selected',String(s));});}
+    var idx=cur,idleT=null,touching=false,anim=null;
+    function mark(n){idx=n;items.forEach(function(it,k){var s=(k%count)===n;it.classList.toggle('sel',s);it.setAttribute('aria-selected',String(s));});}
     mark(cur);
+    function goto(k){w.scrollTo({top:k*H,behavior:'smooth'});}
+    function settle(){
+      if(touching)return;
+      var n=Math.round(w.scrollTop/H);
+      if(Math.abs(w.scrollTop-n*H)>0.5){goto(n);return;}
+      if(n<MID*count||n>=(MID+1)*count){w.scrollTop=(MID*count+((n%count)+count)%count)*H;}
+    }
     w.addEventListener('scroll',function(){
-      var n=Math.max(0,Math.min(count-1,Math.round(w.scrollTop/32)));
+      var n=Math.round(w.scrollTop/H);
+      n=((n%count)+count)%count;
       if(n!==idx){mark(n);onSel(n);}
+      clearTimeout(idleT);idleT=setTimeout(settle,120);
     });
+    /* toucher : on suit le doigt à demi-vitesse, puis petite inertie bornée */
+    var K=0.55,ty0=0,ts0=0,ly=0,lt=0,vel=0;
+    w.addEventListener('touchstart',function(e){
+      touching=true;ty0=e.touches[0].clientY;ts0=w.scrollTop;ly=ty0;lt=e.timeStamp;vel=0;
+    },{passive:true});
+    w.addEventListener('touchmove',function(e){
+      e.preventDefault();
+      var y=e.touches[0].clientY;
+      w.scrollTop=ts0+(ty0-y)*K;
+      var dt=e.timeStamp-lt;
+      if(dt>0){vel=0.7*vel+0.3*((ly-y)/dt);}
+      ly=y;lt=e.timeStamp;
+    },{passive:false});
+    function endTouch(){
+      if(!touching)return;touching=false;
+      var extra=Math.max(-5*H,Math.min(5*H,vel*K*180));
+      var n=Math.round((w.scrollTop+extra)/H);
+      goto(n);
+    }
+    w.addEventListener('touchend',endTouch);
+    w.addEventListener('touchcancel',endTouch);
+    /* molette / pavé tactile : demi-vitesse */
+    w.addEventListener('wheel',function(e){
+      e.preventDefault();
+      w.scrollTop+=e.deltaY*0.5;
+    },{passive:false});
     w.addEventListener('keydown',function(e){
       var d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:e.key==='PageDown'?5:e.key==='PageUp'?-5:0;
       if(!d)return;e.preventDefault();
-      var n=Math.max(0,Math.min(count-1,idx+d));w.scrollTo({top:n*32,behavior:'smooth'});
+      goto(Math.round(w.scrollTop/H)+d);
     });
-    col._init=function(){w.scrollTop=cur*32;};
+    col._init=function(){w.scrollTop=(MID*count+cur)*H;};
     return col;
   }
   function build(){
