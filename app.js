@@ -514,14 +514,18 @@ async function removeLastMonth(m){
 // Une case modifiée dans l'onglet Planning (après la création du prévisionnel) est recopiée dans le prévisionnel,
 // sauf si cette même case a aussi été modifiée dans le prévisionnel : dans ce cas, la version du prévisionnel est gardée.
 function syncDraftFromLive(){
-  const d=S.draft;if(!d||!S._cells||S._syncing||!S.db)return;
-  const live=S._cells,ln=S._notes||{},b=d.base||{},bc=b.cells||{},bn=b.notes||{};
-  let cells=null,notes=null,base=null;const C=()=>{if(!cells){cells=clone(d.cells);notes=clone(d.notes);base={cells:clone(bc),notes:clone(bn)}}};
-  for(const p in live)for(const day in live[p]){const lv=live[p][day],bv=(bc[p]||{})[day];if(rawCode(lv)===rawCode(bv)&&String(lv||'')===String(bv||''))continue;
-    C();const dv=(cells[p]||{})[day];if(String(dv||'')===String(bv||'')){cells[p]=cells[p]||{};cells[p][day]=lv}base.cells[p]=base.cells[p]||{};base.cells[p][day]=lv}
-  for(const p in ln)for(const day in ln[p]){const lv=ln[p][day]||'',bv=(bn[p]||{})[day]||'';if(lv===bv)continue;
-    C();const dv=((notes[p]||{})[day])||'';if(dv===bv){notes[p]=notes[p]||{};notes[p][day]=lv}base.notes[p]=base.notes[p]||{};base.notes[p][day]=lv}
-  if(!cells)return;
+  // Les mois déjà publiés font foi : le prévisionnel en est toujours la copie exacte (cases + notes)
+  const d=S.draft;if(!d||!S._cells||!S._cfg||S._syncing||!S.db)return;
+  const end=S._cfg.end;if(!end)return;
+  const cells=clone(d.cells||{}),notes=clone(d.notes||{}),base={cells:clone((d.base||{}).cells||{}),notes:clone((d.base||{}).notes||{})};
+  let ch=false;
+  const sync=(src,dst,bs)=>{const ids=new Set([...Object.keys(src),...Object.keys(dst),...Object.keys(bs)]);
+    for(const p of ids){const days=new Set([...Object.keys(src[p]||{}),...Object.keys(dst[p]||{}),...Object.keys(bs[p]||{})]);
+      for(const day of days){if(day>end)continue;const lv=(src[p]||{})[day]||'';
+        for(const t of [dst,bs]){const cv=(t[p]||{})[day]||'';if(String(cv)===String(lv))continue;ch=true;
+          if(lv){t[p]=t[p]||{};t[p][day]=lv}else if(t[p])delete t[p][day]}}}};
+  sync(S._cells,cells,base.cells);sync(S._notes||{},notes,base.notes);
+  if(!ch)return;
   S._syncing=true;saveDraft({...d,cells,notes,base}).finally(()=>{S._syncing=false});
 }
 // ---------- rendu ----------
